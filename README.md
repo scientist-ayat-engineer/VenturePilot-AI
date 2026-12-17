@@ -25,7 +25,7 @@
 [![Issues](https://img.shields.io/github/issues/scientistayat-engineer/VenturePilot-AI?style=flat-square&color=f59e0b)](https://github.com/scientistayat-engineer/VenturePilot-AI/issues)
 [![Agents](https://img.shields.io/badge/AI%20agents-7-a855f7?style=flat-square)](#-how-it-works)
 
-[**🌐 Live Demo**](https://YOUR-FRONTEND.vercel.app) · [**📖 Deployment Guide**](docs/DEPLOYMENT_GUIDE.md) · [**🐛 Report Bug**](https://github.com/scientistayat-engineer/VenturePilot-AI/issues)
+[**🌐 Live Demo**](https://venturepilot-ai-frontend.vercel.app) · [**📖 Deployment Guide**](docs/DEPLOYMENT_GUIDE.md) · [**🐛 Report Bug**](https://github.com/scientistayat-engineer/VenturePilot-AI/issues)
 
 </div>
 
