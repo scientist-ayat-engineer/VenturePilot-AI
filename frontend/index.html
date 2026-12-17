@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05041a">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<title>VenturePilot AI – Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>window.vpAuthReady=new Promise(function(r){window.__vpAuthResolve=r})</script>
+<script src="firebase-config.js"></script><script src="config.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM2 14h2M20 14h2M9 13v2M15 13v2"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zM3 7a2 2 0 0 1 2-2h11M16 14h2"/></symbol>
+<symbol id="i-present" viewBox="0 0 24 24"><path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4 4 5-7 5 7 4-4-2 12H5z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9zM2 9h20M8 3l4 6 4-6M12 22 8 9M12 22l4-13"/></symbol>
+<symbol id="i-mega" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+<symbol id="i-cube" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16zM3.3 7 12 12l8.7-5M12 22V12"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+</defs></svg>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="#"><svg viewBox="0 0 48 48" width="44" height="44"><defs><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".55" stop-color="#6366f1"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M4 8h12l8 20 8-20h12L28 42h-8z" fill="url(#bl)"/><path d="M30 6h14l-9 13z" fill="#22d3ee" opacity=".9"/></svg><span><b>VenturePilot AI</b><small>Plan • Analyze • Grow</small></span></a>
+    <nav>
+      <a href="#" class="on"><svg class="ic"><use href="#i-home"/></svg><span>Dashboard</span></a>
+      <a href="#"><svg class="ic"><use href="#i-bulb"/></svg><span>Idea Workspace</span></a>
+      <a href="#"><svg class="ic"><use href="#i-bot"/></svg><span>AI Agents</span></a>
+      <a href="#"><svg class="ic"><use href="#i-bars"/></svg><span>Market Intelligence</span></a>
+      <a href="#"><svg class="ic"><use href="#i-target"/></svg><span>Competitor Analysis</span></a>
+      <a href="#"><svg class="ic"><use href="#i-wallet"/></svg><span>Financial Studio</span></a>
+      <a href="#"><svg class="ic"><use href="#i-present"/></svg><span>Investor Pitch</span></a>
+      <a href="#"><svg class="ic"><use href="#i-file"/></svg><span>Reports</span></a>
+      <a href="#"><svg class="ic"><use href="#i-gear"/></svg><span>Settings</span></a>
+      <a href="#"><svg class="ic"><use href="#i-help"/></svg><span>Help &amp; Support</span></a>
+    </nav>
+    <div class="pro"><svg class="ic crown"><use href="#i-crown"/></svg><h4>Upgrade to Pro</h4><p>Unlock advanced features and get priority support.</p><button class="btn full" id="hot-pro">Go Pro <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+    <div class="me" id="hot-me" role="button" tabindex="0"><div id="me-av">G</div><div class="who"><b id="me-name">Guest</b><small id="me-role">Guest mode</small></div><svg class="ic"><use href="#i-chev"/></svg></div>
+    <button class="theme" id="hot-theme" aria-label="Switch between light and dark theme"><i class="knob"></i><span><svg class="ic"><use href="#i-sun"/></svg>Light</span><span><svg class="ic"><use href="#i-moon"/></svg>Dark</span></button>  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="topbar">
+      <button class="iconbtn menu" id="menu-btn" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+      <label class="search"><svg class="ic"><use href="#i-search"/></svg><input id="search" placeholder="Search anything... (e.g. market trends, competitors, strategy)"><kbd>Ctrl + K</kbd></label>
+      <span class="sp"></span>
+      <button class="iconbtn bell" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><em id="bell-n" style="display:none">0</em></button>
+      <button class="iconbtn" id="btn-fs" aria-label="Fullscreen"><svg class="ic"><use href="#i-max"/></svg></button>
+      <button class="btn pur" id="btn-export"><span>Export Report</span> <svg class="ic"><use href="#i-down"/></svg></button>
+    </header>
+    <div class="dash">
+      <section class="hero reveal">
+        <canvas id="fx"></canvas>
+        <div class="hero-art"><img src="assets/hero.jpg" alt="" decoding="async"></div>
+        <div class="script"><span>Innovate</span><span>Strategize</span><span>Grow</span></div>
+        <div class="hero-copy">
+          <span class="tag"><svg class="ic"><use href="#i-rocket"/></svg>Your AI-Powered Startup Advisor</span>
+          <h1>Turn Your Startup Idea<br>Into a <em>Billion-Dollar</em> Business</h1>
+          <p>Get AI-driven insights, market research, and strategic guidance with our Multi-Agent AI system.</p>
+          <div class="cta"><button class="btn lg" id="btn-start">Start Strategy Analysis <svg class="ic"><use href="#i-arrow"/></svg></button><button class="btn lg ghost" id="btn-demo"><svg class="ic"><use href="#i-play"/></svg>Watch Demo</button></div>
+          <ul class="feat">
+            <li><span class="fi" style="--c:#38bdf8"><svg class="ic"><use href="#i-zap"/></svg></span>6 Specialized<br>AI Agents</li>
+            <li><span class="fi" style="--c:#3b82f6"><svg class="ic"><use href="#i-bars"/></svg></span>Real-Time<br>Market Data</li>
+            <li><span class="fi" style="--c:#22e07a"><svg class="ic"><use href="#i-shield"/></svg></span>Data-Driven<br>Strategy</li>
+            <li><span class="fi" style="--c:#fbbf24"><svg class="ic"><use href="#i-star"/></svg></span>Enterprise-Grade<br>Insights</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="kpis">
+        <article class="kpi reveal" style="--c:#7c4dff">
+          <span class="kicon"><svg class="ic"><use href="#i-rocket"/></svg></span>
+          <div class="kt"><small>Total Ideas Analyzed</small><b id="k-total">–</b></div><svg class="spark" id="sp1" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+        </article>
+        <article class="kpi reveal" style="--c:#2563eb">
+          <span class="kicon"><svg class="ic"><use href="#i-trend"/></svg></span>
+          <div class="kt"><small>Market Opportunity</small><b>$<span id="k-market">–</span>B</b></div><svg class="spark" id="sp2" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+        </article>
+        <article class="kpi reveal" style="--c:#10b981">
+          <span class="kicon"><svg class="ic"><use href="#i-trophy"/></svg></span>
+          <div class="kt"><small>Success Potential</small><b><span id="k-succ">–</span>%</b></div>
+          <svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="rbg"/><circle cx="32" cy="32" r="26" class="rfg" id="ring-fg"/></svg>
+        </article>
+        <article class="kpi reveal" style="--c:#d97706">
+          <span class="kicon"><svg class="ic"><use href="#i-users"/></svg></span>
+          <div class="kt"><small>Investor Interest</small><b id="k-inv">–</b></div><div class="mbars" id="mb"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+      </section>
+
+      <section class="card cmd reveal">
+        <div class="hd"><span class="cicon"><svg class="ic"><use href="#i-cube"/></svg></span><div><h3>AI Agents Command Center</h3><small id="cc-sub">Our 6 specialized agents working together for your success.</small></div><span class="live">Workflow Active</span></div>
+        <div class="agents">
+          <div class="ag" data-ag="validation" style="--c:#10b981"><span class="agi"><svg class="ic"><use href="#i-bulb"/></svg></span><h4>Idea Validation</h4><p>Checking feasibility and potential...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div><span class="arr">»</span>
+          <div class="ag" data-ag="market" style="--c:#3b82f6"><span class="agi"><svg class="ic"><use href="#i-search"/></svg></span><h4>Market Research</h4><p>Analyzing trends and TAM/SAM/SOM...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div><span class="arr">»</span>
+          <div class="ag" data-ag="competitors" style="--c:#a855f7"><span class="agi"><svg class="ic"><use href="#i-bars"/></svg></span><h4>Competitor Analysis</h4><p>Studying competitors &amp; finding opportunities...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div><span class="arr">»</span>
+          <div class="ag" data-ag="business_model" style="--c:#f59e0b"><span class="agi"><svg class="ic"><use href="#i-cube"/></svg></span><h4>Business Model</h4><p>Designing revenue model and pricing...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div><span class="arr">»</span>
+          <div class="ag" data-ag="financials" style="--c:#38bdf8"><span class="agi"><svg class="ic"><use href="#i-db"/></svg></span><h4>Financial Planning</h4><p>Forecasting finances &amp; analyzing ROI...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div><span class="arr">»</span>
+          <div class="ag" data-ag="pitch" style="--c:#ec4899"><span class="agi"><svg class="ic"><use href="#i-present"/></svg></span><h4>Investor Pitch</h4><p>Creating winning pitch strategy...</p><div class="bar"><div><i></i></div><span class="pc">0%</span></div></div>
+        </div>
+      </section>
+
+      <section class="row">
+        <article class="card mt reveal">
+          <div class="hd"><span class="cicon sm"><svg class="ic"><use href="#i-trend"/></svg></span><h3>Market Trends Analysis</h3><span class="sel">Last 6 Months <svg class="ic"><use href="#i-chev"/></svg></span></div>
+          <div class="big">$<span id="k-mt">18.5</span>B<s>↑ <span id="k-mg">12.5</span>%</s></div><small class="mut" id="mt-sub">Total Market Size <em>(sample until you run an analysis)</em></small>
+          <div class="globe"></div>
+          <div class="chart" id="trend"></div>
+        </article>
+        <article class="card reveal">
+          <div class="hd"><span class="cicon sm"><svg class="ic"><use href="#i-cube"/></svg></span><h3>Business Model Canvas</h3><span class="lnk">View Details <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+          <div class="bmc">
+            <div style="--g:#2f6df0;--h:#4aa8ff"><svg class="ic"><use href="#i-link"/></svg><b>Key Partners</b><small class="pv"></small></div>
+            <div style="--g:#6d3be0;--h:#9b5cff"><svg class="ic"><use href="#i-gear"/></svg><b>Key Activities</b><small class="pv"></small></div>
+            <div style="--g:#d6279a;--h:#c026d3"><svg class="ic"><use href="#i-gem"/></svg><b>Value Proposition</b><small class="pv"></small></div>
+            <div style="--g:#15a34a;--h:#2fd06b"><svg class="ic"><use href="#i-mega"/></svg><b>Channels</b><small class="pv"></small></div>
+            <div style="--g:#4f46e5;--h:#3b82f6"><svg class="ic"><use href="#i-layers"/></svg><b>Key Resources</b><small class="pv"></small></div>
+            <div style="--g:#f97316;--h:#fb9a3c"><svg class="ic"><use href="#i-users"/></svg><b>Customer Segments</b><small class="pv"></small></div>
+          </div>
+        </article>
+        <article class="card reveal">
+          <div class="hd"><span class="cicon sm"><svg class="ic"><use href="#i-file"/></svg></span><h3>Recent Reports</h3><span class="lnk">View All <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+          <div id="recent"></div>
+        </article>
+      </section>
+    </div>
+    <section id="page" hidden></section>
+  </main>
+</div>
+<div id="modal" class="modal"></div><div id="toast"></div>
+<script type="module" src="firebase-auth.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+logs/
+*.db
+chroma_db/
+.pytest_cache/
+backend/.venv/
+venv/
+.vercel/
+node_modules/
+.DS_Store
+# Firebase / Google secrets - NEVER commit
+service-account*.json
+*firebase-adminsdk*.json
+*-credentials.json
+
+**/logs/
+*.log

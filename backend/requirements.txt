@@ -1,0 +1,12 @@
+# Runtime + dev dependencies (Vercel installs this file for the serverless API)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+httpx>=0.27
+langgraph>=0.2
+reportlab>=4.0
+google-cloud-firestore>=2.16
+google-auth>=2.29
+requests>=2.31
+python-dotenv>=1.0
+pytest>=8.0
